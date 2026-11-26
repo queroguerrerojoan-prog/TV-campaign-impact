@@ -76,13 +76,7 @@ The campaign worked through **more buyers, buying more often, and more loyally**
 
 Among exposed households, Brand A gained **+4.5 points of value share** and **+3.8 points of relative penetration** (Brand A buyers as % of category buyers). It took that from Brand B, private label and Brand C. Among control households, Brand A lost 1.4 points of value share, mostly to private label. That's the market trend the campaign had to work against.
 
-### Frequency
 
-![Frequency response](figures/07_frequency_response.png)
-
-Lift rises with frequency, from about +2 points at 1 OTS to about +10 at 5+ OTS. Per-band intervals are wide and overlap, though, so a reliable frequency curve needs more households or several campaigns pooled together.
-
----
 
 ## 4. Commercial translation
 
