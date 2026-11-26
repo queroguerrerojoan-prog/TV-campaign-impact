@@ -1,7 +1,7 @@
 "covariate","smd_before","smd_after"
-"tv_hours_week",0.655,-0.015
-"hh_size",-0.052,-0.01
-"kids",-0.081,-0.026
-"buyer_A_pre",0.017,-0.014
-"spend_A_pre",0.053,0.005
-"cat_spend_pre",-0.012,-0.013
+"tv_hours_week",0.748,-0.014
+"hh_size",-0.111,0.024
+"kids",-0.233,-0.006
+"buyer_A_pre",0.028,0.005
+"spend_A_pre",0.022,0.024
+"cat_spend_pre",-0.018,0.013

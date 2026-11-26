@@ -1,17 +1,13 @@
 "audience","segment","pct"
-"Total population","Non-buyer",50.5
-"Total population","Light",17.4
-"Total population","Medium",19.7
-"Total population","Heavy",12.4
-"Reached on linear TV","Non-buyer",49.9
-"Reached on linear TV","Light",17.2
-"Reached on linear TV","Medium",19.8
-"Reached on linear TV","Heavy",13
-"Reached on digital","Non-buyer",50
-"Reached on digital","Light",16.1
-"Reached on digital","Medium",20.1
-"Reached on digital","Heavy",13.7
-"Not reached","Non-buyer",51.1
-"Not reached","Light",18.2
-"Not reached","Medium",19.5
-"Not reached","Heavy",11.2
+"Total population","Non-buyer",50.1
+"Total population","Light",17.7
+"Total population","Medium",20
+"Total population","Heavy",12.2
+"Reached","Non-buyer",49.5
+"Reached","Light",17.8
+"Reached","Medium",20
+"Reached","Heavy",12.6
+"Not reached","Non-buyer",50.9
+"Not reached","Light",17.6
+"Not reached","Medium",19.9
+"Not reached","Heavy",11.5

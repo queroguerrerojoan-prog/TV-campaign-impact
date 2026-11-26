@@ -2,8 +2,8 @@
 # Campaign impact on purchases: TV channel x Data & Measurement company
 #
 # Follows the four blocks of a standard "campaign impact" output:
-#   Block 1  Reach & frequency   total and target, linear TV vs digital duplication
-#   Block 2  Buyer profile       heavy / medium / light / non-buyers by platform
+#   Block 1  Reach & frequency   total and target (linear TV campaign)
+#   Block 2  Buyer profile       heavy / medium / light / non-buyers, reached vs not
 #   Block 3  Purchase KPIs       exposed vs control, post vs pre (index table),
 #                                then lift: naive -> DiD -> propensity-matched DiD
 #   Block 4  Vs competition      value share and relative penetration
@@ -30,7 +30,7 @@ CAMPAIGN_COST_EUR <- 180000    # media cost of the campaign (assumed)
 N_BOOT <- 300
 
 # Chart style (validated categorical palette, light mode)
-BLUE <- "#257de0"; ORANGE <- "#f47230"; AQUA <- "#00b894"; VIOLET <- "#6a4ce2"; GREY <- "#8c8c8c"
+BLUE <- "#257de0"; ORANGE <- "#f47230"; GREY <- "#8c8c8c"
 SEQ <- c("Non-buyer" = "#d9d9d9", "Light" = "#9dc8f7", "Medium" = "#519ced", "Heavy" = "#1757ac")
 TEXT <- "#191919"; TEXT2 <- "#666666"; GRID <- "#e6e6e6"
 
@@ -65,21 +65,17 @@ exp0 <- df$exposed == 0
 # =============================================================================
 # Block 1: Reach & frequency
 # =============================================================================
-lin <- df$ots_linear > 0; dig <- df$imp_digital > 0; target <- df$buyer_A_pre == 1
+target <- df$buyer_A_pre == 1
 b1 <- data.frame(metric = c(
   "reach_total_pct", "avg_frequency_total", "grps_total",
-  "reach_target_brandA_buyers_pct", "avg_frequency_target", "reach_3plus_pct",
-  "reach_linear_tv_pct", "reach_digital_pct",
-  "linear_only_pct", "duplicated_pct", "digital_only_pct"),
+  "reach_target_brandA_buyers_pct", "avg_frequency_target", "reach_3plus_pct"),
   value = c(
-    100 * mean(exp1), mean(df$ots_total[exp1]), 100 * mean(df$ots_total),
-    100 * mean(exp1[target]), mean(df$ots_total[exp1 & target]), 100 * mean(df$ots_total >= 3),
-    100 * mean(lin), 100 * mean(dig),
-    100 * mean(lin & !dig), 100 * mean(lin & dig), 100 * mean(!lin & dig)))
+    100 * mean(exp1), mean(df$ots[exp1]), 100 * mean(df$ots),
+    100 * mean(exp1[target]), mean(df$ots[exp1 & target]), 100 * mean(df$ots >= 3)))
 write_res(transform(b1, value = round(value, 2)), "01_reach_frequency.csv")
 B1 <- setNames(b1$value, b1$metric)
 
-band_lab <- cut(df$ots_total, c(-1, 0, 1, 2, 4, 9, Inf), labels = c("0", "1", "2", "3-4", "5-9", "10+"))
+band_lab <- cut(df$ots, c(-1, 0, 1, 2, 4, 9, Inf), labels = c("0", "1", "2", "3-4", "5-9", "10+"))
 freq <- as.data.frame(prop.table(table(band_lab)))
 names(freq) <- c("ots_band", "share_hh")
 write_res(transform(freq, share_hh = round(share_hh, 4)), "01_frequency_distribution.csv")
@@ -90,24 +86,10 @@ p <- ggplot(freq, aes(ots_band, share_hh * 100, fill = ots_band == "0")) +
   scale_fill_manual(values = c(`TRUE` = GREY, `FALSE` = BLUE), guide = "none") +
   labs(title = sprintf("Reach %.0f%% · frequency %.1f · %.0f GRPs",
                        B1["reach_total_pct"], B1["avg_frequency_total"], B1["grps_total"]),
-       x = "Opportunities to see (linear TV spots + digital impressions)", y = "% of households") +
+       x = "Opportunities to see the linear TV campaign (OTS)", y = "% of households") +
   theme_case() + theme(panel.grid.major.x = element_blank())
-save_fig(p, "01a_frequency.png", 6.2, 3.3)
+save_fig(p, "01_frequency.png", 6.2, 3.3)
 
-dup <- data.frame(part = factor(c("Linear TV only", "Both (duplication)", "Digital only"),
-                                levels = c("Digital only", "Both (duplication)", "Linear TV only")),
-                  value = B1[c("linear_only_pct", "duplicated_pct", "digital_only_pct")])
-p <- ggplot(dup, aes(x = "Reach", y = value, fill = part)) +
-  geom_col(width = 0.5, colour = "white", linewidth = 0.8) +
-  geom_text(aes(label = sprintf("%.1f%%", value)), position = position_stack(vjust = 0.5),
-            colour = "white", fontface = "bold", size = 3.2) +
-  scale_fill_manual(values = c("Linear TV only" = BLUE, "Both (duplication)" = VIOLET, "Digital only" = AQUA),
-                    breaks = c("Linear TV only", "Both (duplication)", "Digital only")) +
-  scale_y_continuous(limits = c(0, 100)) + coord_flip() +
-  labs(title = "Where the reach comes from", x = NULL, y = "% of all households") +
-  theme_case() + theme(legend.position = "top", axis.text.y = element_blank(),
-                       panel.grid.major.y = element_blank())
-save_fig(p, "01b_duplication.png", 6.2, 2.2)
 
 # =============================================================================
 # Block 2: Buyer profile
@@ -120,8 +102,7 @@ seg[is_b & df$spend_A_pre > q[1] & df$spend_A_pre <= q[2]] <- "Medium"
 seg[is_b & df$spend_A_pre > q[2]] <- "Heavy"
 df$segment <- factor(seg, levels = c("Non-buyer", "Light", "Medium", "Heavy"))
 
-groups <- list("Total population" = rep(TRUE, nrow(df)), "Reached on linear TV" = lin,
-               "Reached on digital" = dig, "Not reached" = exp0)
+groups <- list("Total population" = rep(TRUE, nrow(df)), "Reached" = exp1, "Not reached" = exp0)
 segtab <- do.call(rbind, lapply(names(groups), function(g) {
   s <- prop.table(table(df$segment[groups[[g]]])) * 100
   data.frame(audience = g, segment = names(s), pct = as.numeric(s))
@@ -137,10 +118,9 @@ p <- ggplot(segtab, aes(audience, pct, fill = segment)) +
             position = position_stack(vjust = 0.5), size = 3) +
   scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = TEXT), guide = "none") +
   scale_fill_manual(values = SEQ) +
-  scale_x_discrete(labels = function(x) sub(" on ", "\non ", x)) +
   labs(title = "Brand A buyer profile by audience", x = NULL, y = "% of households") +
   theme_case() + theme(panel.grid.major.x = element_blank())
-save_fig(p, "02a_buyer_segments.png", 6.2, 3.6)
+save_fig(p, "02a_buyer_segments.png", 5.4, 3.6)
 
 prof_vars <- list(
   "Aged 55+" = df$age_band == "55+", "Aged <35" = df$age_band == "<35",
@@ -309,7 +289,7 @@ plot_lift <- function(metric, unit, file, title) {
 }
 plot_lift("Penetration (pts)", " pts", "04_lift_penetration.png",
           "Penetration lift among exposed HH: three methods vs the truth")
-plot_lift("Brand A spend per HH (EUR)", " €", "05_lift_spend.png",
+plot_lift("Brand A spend per HH (EUR)", " EUR", "05_lift_spend.png",
           "Brand A spend lift per exposed HH (12 weeks)")
 
 # =============================================================================
@@ -359,7 +339,7 @@ save_fig(p, "06_vs_competition.png", 9.4, 3.4)
 # =============================================================================
 bands <- list(c("1", 1, 1), c("2", 2, 2), c("3-4", 3, 4), c("5+", 5, 999))
 fr <- do.call(rbind, lapply(bands, function(b) {
-  tm <- df$ots_total >= as.numeric(b[2]) & df$ots_total <= as.numeric(b[3])
+  tm <- df$ots >= as.numeric(b[2]) & df$ots <= as.numeric(b[3])
   m <- match_nn(df$ps, tm, exp0)
   # Full bootstrap: resample households and redo the matching each time
   boots <- replicate(200, { i <- sample.int(nrow(df), replace = TRUE); b <- df[i, ]

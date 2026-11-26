@@ -1,17 +1,17 @@
 "group","period","brand","value_share_pct","volume_share_pct","relative_penetration_pct"
-"Exposed","pre","Brand A (advertiser)",34.85,29.36,58.53
-"Exposed","pre","Brand B",28.75,25.84,58.92
-"Exposed","pre","Brand C",16.71,17.33,46.74
-"Exposed","pre","Private label",19.7,27.47,59.01
-"Exposed","post","Brand A (advertiser)",38.92,33.04,62.03
-"Exposed","post","Brand B",26.75,24.22,56.15
-"Exposed","post","Brand C",15.24,15.93,42.72
-"Exposed","post","Private label",19.09,26.82,58.06
-"Control","pre","Brand A (advertiser)",31.78,26.45,56.61
-"Control","pre","Brand B",29.11,25.84,59.32
-"Control","pre","Brand C",17.44,17.86,46.4
-"Control","pre","Private label",21.67,29.85,62.9
-"Control","post","Brand A (advertiser)",30.35,25.06,54.01
-"Control","post","Brand B",29.46,25.94,60.04
-"Control","post","Brand C",16.88,17.16,46.38
-"Control","post","Private label",23.31,31.85,64.87
+"Exposed","pre","Brand A (advertiser)",34.05,28.71,58.79
+"Exposed","pre","Brand B",29.67,26.68,60.06
+"Exposed","pre","Brand C",16.8,17.43,45.94
+"Exposed","pre","Private label",19.48,27.18,59.76
+"Exposed","post","Brand A (advertiser)",38.53,32.82,62.54
+"Exposed","post","Brand B",27.36,24.86,58.12
+"Exposed","post","Brand C",15.98,16.75,44.58
+"Exposed","post","Private label",18.14,25.57,56.82
+"Control","pre","Brand A (advertiser)",32.32,26.95,57.02
+"Control","pre","Brand B",29.46,26.21,59.63
+"Control","pre","Brand C",16.65,17.08,46
+"Control","pre","Private label",21.56,29.76,62.46
+"Control","post","Brand A (advertiser)",30.89,25.56,55.79
+"Control","post","Brand B",29.66,26.17,60.9
+"Control","post","Brand C",16.39,16.68,47.19
+"Control","post","Private label",23.06,31.58,65.37

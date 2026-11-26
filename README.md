@@ -1,16 +1,16 @@
 # TV campaign impact: from audience to purchase
 
-**Did a campaign on a TV channel make people buy the brand?** This repo is a worked case study, written in R, of the *campaign impact* measurement a Data & Measurement company offers a TV channel. It links who saw a campaign with what those same households bought before and after it. It follows the four blocks of a standard campaign-impact output, then adds the methods needed to turn an exposed-vs-control comparison into a credible lift estimate.
+**Did a linear TV campaign make people buy the brand?** This repo is a worked case study, written in R, of the *campaign impact* measurement a Data & Measurement company offers a TV channel. It links which households saw a linear TV campaign with what those same households bought before and after it. It follows the four blocks of a standard campaign-impact output, then adds the methods needed to turn an exposed-vs-control comparison into a credible lift estimate.
 
-> **All data in this repo is simulated.** The structure mirrors a purchase-panel campaign study (household purchase panel, TV audience, and the channel's digital-platform users matched to the panel). None of it is real channel, panel or advertiser data. The advertiser is anonymised as **Brand A**, a traditional packaged-food brand competing with Brand B, Brand C and private label. Because the data is simulated, the *true* campaign effect is known, so every method can be checked against it.
+> **All data in this repo is simulated.** The structure mirrors a purchase-panel campaign study (household purchase panel combined with linear TV audience data). None of it is real channel, panel or advertiser data. The advertiser is anonymised as **Brand A**, a traditional packaged-food brand competing with Brand B, Brand C and private label. Because the data is simulated, the *true* campaign effect is known, so every method can be checked against it.
 
 ---
 
 ## 1. Business question
 
-Audience ratings show how many people a campaign **reached**. They don't show whether it made anyone **buy**. For each campaign, the TV channel's commercial team wants to show advertisers:
+Audience ratings show how many people a campaign **reached**. They don't show whether it made anyone **buy**. For each linear TV campaign, the channel's commercial team wants to show advertisers:
 
-1. **Who** saw it, on which platform, and how often
+1. **Who** saw it, and how often
 2. Whether exposed households **bought more** Brand A than they would have otherwise
 3. Whether Brand A **gained against competitors**
 4. **How much** that is worth in sales
@@ -20,14 +20,13 @@ Audience ratings show how many people a campaign **reached**. They don't show wh
 | Source | What it holds | In this repo |
 |---|---|---|
 | **Household purchase panel** | Every FMCG purchase scanned by panel households. Demographics: region, social class, age, children, household size | `data/purchase_panel.csv`: 12,000 households, 12 weeks pre + 12 weeks post, Brand A / B / C / private label |
-| **TV audience** | Campaign spots seen on the channel's linear TV | `ots_linear`: opportunities to see per household |
-| **Digital platform** | Campaign impressions for logged-in users of the channel's platform, matched to panellists | `imp_digital` |
+| **Linear TV audience** | Campaign spots each household had the opportunity to see on the channel during the 4 campaign weeks | `ots`: opportunities to see per household. `exposed` = at least one |
 | **Purchase KPIs** | % penetration, average spend, frequency, spend per act, loyalty, % value, % volume | Computed in Blocks 3 and 4 |
 
 Two realistic traps are built into the simulation on purpose:
 
 - **Heavy-viewer bias.** Heavy viewers of the channel are older, more often outside the metro area, and already favour Brand A.
-- **Non-parallel trends.** Younger shoppers drift to private label in the post period, whether or not they saw the ad. Most of them aren't reached on linear TV.
+- **Non-parallel trends.** Younger shoppers drift to private label in the post period, whether or not they saw the ad. Most of them aren't reached by the campaign.
 
 ---
 
@@ -35,25 +34,22 @@ Two realistic traps are built into the simulation on purpose:
 
 ### Block 1: Reach & frequency
 
-![Frequency](figures/01a_frequency.png)
-![Duplication](figures/01b_duplication.png)
+![Frequency](figures/01_frequency.png)
 
 | | Value |
 |---|---|
-| Reach, all households | **68%** |
-| Reach, target (Brand A buyers before the campaign) | 68% |
-| Average frequency | 2.5 OTS (≈168 GRPs) |
-| Effective reach (3+ OTS) | 25% |
-| Linear TV only / duplicated / digital only | 45.6% / 12.7% / 9.7% |
-
-Linear TV delivers most of the reach. The digital platform adds **9.7 points of exclusive reach**: households the linear campaign didn't reach, mostly younger ones.
+| Reach, all households | **59%** |
+| Reach, target (Brand A buyers before the campaign) | 60% |
+| Average frequency among reached households | 2.2 OTS |
+| GRPs | ≈128 |
+| Effective reach (3+ OTS) | 17% |
 
 ### Block 2: Buyer profile
 
 ![Buyer segments](figures/02a_buyer_segments.png)
 ![Profile index](figures/02b_profile_index.png)
 
-The heavy / medium / light / non-buyer mix is similar across audiences. Reached households include slightly more heavy Brand A buyers (13–14% vs 11% among households not reached). The profile index shows the real difference: exposed households are **93% more likely to be 55+**, watch 52% more TV, and were **already spending 8% more on Brand A** before the campaign. Any exposed-vs-control comparison has to correct for that.
+The heavy / medium / light / non-buyer mix is similar for reached and non-reached households (heavy buyers 12.6% vs 11.5%). The profile index shows the real difference: reached households are **2.3× more likely to be 55+**, watch 60% more TV, and less often have children. Any exposed-vs-control comparison has to correct for that.
 
 ### Block 3: Purchase KPIs, exposed vs control, post vs pre
 
@@ -63,14 +59,14 @@ The table shows the index post vs pre for each group, and the ratio between the 
 
 | KPI | Exposed: pre → post | Control: pre → post | Index exposed vs control |
 |---|---|---|---|
-| Penetration | 49.7% → 53.2% | 48.9% → 46.6% | **112** |
-| Total value (€000, projected) | 6,977 → 8,008 | 3,037 → 2,995 | **116** |
-| Frequency (acts per buyer) | 1.98 → 2.12 | 1.88 → 1.94 | 104 |
-| Spend per buyer | €6.66 → €7.15 | €6.25 → €6.47 | 104 |
-| Spend per act | €3.36 → €3.37 | €3.32 → €3.34 | 100 |
-| Loyalty (Brand A share of buyers' category spend) | 46.9% → 50.9% | 44.3% → 43.4% | **111** |
+| Penetration | 50.5% → 53.7% | 49.1% → 48.2% | **108** |
+| Total value (€000, projected) | 6,100 → 7,185 | 4,055 → 4,011 | **119** |
+| Frequency (acts per buyer) | 1.96 → 2.14 | 1.94 → 1.96 | 108 |
+| Spend per buyer | €6.58 → €7.29 | €6.54 → €6.58 | 110 |
+| Spend per act | €3.35 → €3.40 | €3.37 → €3.36 | 102 |
+| Loyalty (Brand A share of buyers' category spend) | 46.0% → 49.7% | 44.9% → 43.2% | **112** |
 
-The campaign worked mainly through **more buyers and more loyalty**, not through a higher spend per act. (Price is fixed in this simulation, so spend per act doesn't move. Real data would also show promotions here.)
+The campaign worked through **more buyers, buying more often, and more loyally**, not through a higher spend per act. (Price is fixed in this simulation. Real data would also show promotions here.)
 
 #### From index to lift: correcting for who was reached
 
@@ -81,27 +77,27 @@ The index table compares groups that differ before the campaign starts. Three wa
 
 | Method | Penetration lift | Brand A spend lift per exposed household (12 weeks) |
 |---|---|---|
-| Naive: exposed vs control, post only | +6.6 pts (4.9 to 8.4) | +€0.79 (0.59 to 0.98) |
-| Difference-in-differences (DiD) | +5.7 pts (3.5 to 8.3) | +€0.53 (0.33 to 0.75) |
-| **Propensity-matched DiD** | **+5.8 pts (2.7 to 7.0)** | **+€0.46 (0.25 to 0.70)** |
-| *Simulated truth* | *+3.6 pts* | *+€0.50* |
+| Naive: exposed vs control, post only | +5.5 pts (3.7 to 7.3) | +€0.74 (0.54 to 0.95) |
+| Difference-in-differences (DiD) | +4.1 pts (2.1 to 5.8) | +€0.63 (0.44 to 0.79) |
+| **Propensity-matched DiD** | **+4.4 pts (2.0 to 7.1)** | **+€0.54 (0.23 to 0.84)** |
+| *Simulated truth* | *+3.3 pts* | *+€0.47* |
 
 How propensity-matched DiD works: each exposed household is matched to 5 similar control households on age, region, social class, children, household size, total TV hours and *pre-period buying*. Balance check: all standardised differences end up below 0.03 ([`results/04_balance_check.csv`](results/04_balance_check.csv)).
 
-- **Spend:** the naive gap overstates the lift by about 60%. Matching brings it close to the truth.
-- **Penetration:** this panel happens to overshoot with every method. The truth is still inside the matched interval. That's normal sampling noise on a yes/no KPI, and a reason to report intervals, not just point estimates.
+- **Spend:** the naive gap overstates the lift by about 55%. Plain DiD still overstates it by about a third. Matching gets closest to the truth.
+- **Penetration:** all three methods run somewhat high in this panel. The truth is inside the DiD and matched intervals, which is ordinary sampling noise on a yes/no KPI. That's one reason to report intervals, not just point estimates.
 
 ### Block 4: Vs competition
 
 ![Vs competition](figures/06_vs_competition.png)
 
-Among exposed households, Brand A gained **+4.1 points of value share** and **+3.5 points of relative penetration** (Brand A buyers as % of category buyers). It took that mainly from Brand B and Brand C. Among control households, Brand A lost 1.4 points of value share, mostly to private label. That's the market trend the campaign had to work against.
+Among exposed households, Brand A gained **+4.5 points of value share** and **+3.8 points of relative penetration** (Brand A buyers as % of category buyers). It took that from Brand B, private label and Brand C. Among control households, Brand A lost 1.4 points of value share, mostly to private label. That's the market trend the campaign had to work against.
 
 ### Frequency
 
 ![Frequency response](figures/07_frequency_response.png)
 
-Lift is positive in every frequency band, but per-band intervals are wide and overlap. A reliable frequency curve needs more households or several campaigns pooled together.
+Lift rises with frequency, from about +2 points at 1 OTS to about +10 at 5+ OTS. Per-band intervals are wide and overlap, though, so a reliable frequency curve needs more households or several campaigns pooled together.
 
 ---
 
@@ -111,12 +107,12 @@ Projected to an assumed universe of 3.1M households, using the matched DiD estim
 
 | | Value |
 |---|---|
-| Exposed households | ≈ 2.1M |
-| Incremental Brand A sales, 12 weeks (retail value) | ≈ **€0.97M** (95% CI €0.54M to €1.47M) |
-| Same figure using the naive comparison | ≈ €1.66M (overstated by about 70%) |
-| Incremental Brand A buyers | ≈ 120,000 (based on the penetration estimate, which runs high in this panel) |
+| Exposed households | ≈ 1.84M |
+| Incremental Brand A buyers | ≈ 82,000 |
+| Incremental Brand A sales, 12 weeks (retail value) | ≈ **€0.98M** (95% CI €0.43M to €1.54M) |
+| Same figure using the naive comparison | ≈ €1.36M (overstated by about 40%) |
 | Assumed media cost | €180,000 |
-| Retail sales per € of media | ≈ **€5.4** |
+| Retail sales per € of media | ≈ **€5.5** |
 
 These are consumer sales at retail prices, not the advertiser's profit. The universe and media cost are assumptions: change them at the top of `R/analyse.R`.
 
@@ -148,7 +144,7 @@ Rscript R/analyse.R               # Blocks 1-4, lift, frequency, commercial -> r
 ```
 
 ```
-├── data/purchase_panel.csv    simulated household purchase panel with exposure
+├── data/purchase_panel.csv    simulated household purchase panel with linear TV exposure
 ├── R/
 │   ├── simulate_panel.R       simulator (true effect and biases built in)
 │   └── analyse.R              the four blocks + lift + commercial translation

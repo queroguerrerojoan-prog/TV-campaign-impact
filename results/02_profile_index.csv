@@ -1,9 +1,9 @@
 "metric","exposed","non_exposed","index_exposed_vs_non"
-"Aged 55+",0.39,0.203,192.6
-"Aged <35",0.244,0.336,72.8
-"With children",0.317,0.356,89.2
-"Outside metro area",0.343,0.255,134.8
-"Upper / upper-middle class",0.21,0.248,84.7
-"Total TV hours / week",16.321,10.765,151.6
-"Brand A buyers (pre)",0.497,0.489,101.7
-"Brand A spend (pre)",3.312,3.057,108.3
+"Aged 55+",0.427,0.189,225.9
+"Aged <35",0.227,0.342,66.2
+"With children",0.285,0.394,72.2
+"Outside metro area",0.344,0.272,126.4
+"Upper / upper-middle class",0.204,0.249,81.8
+"Total TV hours / week",17.178,10.709,160.4
+"Brand A buyers (pre)",0.505,0.491,102.9
+"Brand A spend (pre)",3.322,3.209,103.5

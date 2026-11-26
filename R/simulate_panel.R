@@ -3,15 +3,14 @@
 # campaign-impact study.
 #
 # ALL DATA IS SYNTHETIC. It copies the *structure* of a purchase-panel
-# campaign study (household purchase panel + TV audience + the channel's
-# digital-platform users), not any real channel, panel or advertiser figures.
+# campaign study (household purchase panel + linear TV audience), not any
+# real channel, panel or advertiser figures.
 #
 # What gets simulated
 #   * Household purchase panel: region, social class, age of main shopper,
 #     children, household size, TV viewing.
-#   * Campaign exposure on the TV channel's two platforms (4 weeks):
-#       - Linear TV        : opportunities to see (OTS), driven by viewing
-#       - Digital platform : ad impressions for logged-in platform users
+#   * Campaign exposure on the TV channel's linear TV (4 weeks): opportunities
+#     to see (OTS) per household, driven by how much of the channel it watches.
 #   * Category purchases split across Brand A (advertiser), Brand B, Brand C
 #     and private label: 12 weeks pre and 12 weeks post.
 #
@@ -65,19 +64,15 @@ simulate_panel <- function(n = 12000, seed = 13) {
   tv_hours    <- rlnorm(n, 2.3 + 0.55 * old + 0.15 * mid - 0.20 * upper, 0.55)
   share_chan  <- rbeta(n, 2.0 + 1.5 * old + 1.0 * out_metro, 9.0)
   hours_chan  <- tv_hours * share_chan
-  platform_user <- as.integer(runif(n) < inv_logit(
-    -1.3 + 0.6 * (age == "<35") + 0.3 * mid + 0.4 * kids + 0.3 * out_metro))
 
-  # ---- Campaign exposure ----------------------------------------------------
-  ots_linear  <- rpois(n, 0.36 * hours_chan)
-  imp_digital <- platform_user * rpois(n, 1.3)
-  ots_total   <- ots_linear + imp_digital
+  # ---- Campaign exposure (linear TV) -----------------------------------------
+  ots <- rpois(n, 0.36 * hours_chan)
 
   # ---- Purchasing -------------------------------------------------------------
   cat_rate <- rgamma(n, shape = 2.0, scale = 0.11 * (0.7 + 0.25 * hh_size))
   p_a <- inv_logit(-1.45 + 0.55 * old + 0.20 * mid + 0.30 * out_metro + rnorm(n, 0, 0.9))
   p_a_cf   <- pmin(p_a * DRIFT_A[age], 0.98)              # post, no campaign
-  p_a_post <- pmin(p_a_cf * true_lift(ots_total), 0.98)   # post, actual
+  p_a_post <- pmin(p_a_cf * true_lift(ots), 0.98)   # post, actual
 
   brand_probs <- function(pa, young_pl_shift) {
     pl_share <- ifelse(age == "<35", 0.50 + young_pl_shift, ifelse(age == "35-54", 0.38, 0.30))
@@ -90,9 +85,7 @@ simulate_panel <- function(n = 12000, seed = 13) {
     household_id = seq_len(n), age_band = age, region = region, social_class = social,
     kids = kids, hh_size = hh_size,
     tv_hours_week = round(tv_hours, 2), hours_channel_week = round(hours_chan, 2),
-    platform_user = platform_user,
-    ots_linear = ots_linear, imp_digital = imp_digital, ots_total = ots_total,
-    exposed = as.integer(ots_total > 0)
+    ots = ots, exposed = as.integer(ots > 0)
   )
 
   for (period in c("pre", "post")) {
@@ -127,5 +120,5 @@ if (sys.nframe() == 0) {
   write.csv(panel, "data/purchase_panel.csv", row.names = FALSE)
   cat(sprintf("Purchase panel: %s households | reach %.1f%% | avg OTS among reached %.1f\n",
               format(n, big.mark = ","), 100 * mean(panel$exposed),
-              mean(panel$ots_total[panel$exposed == 1])))
+              mean(panel$ots[panel$exposed == 1])))
 }

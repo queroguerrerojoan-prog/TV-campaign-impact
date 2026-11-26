@@ -1,7 +1,7 @@
 "metric","method","estimate","ci_low","ci_high","truth"
-"Penetration (pts)","Naive: exposed vs control, post only",6.565,4.855,8.352,3.56
-"Penetration (pts)","Difference-in-differences",5.736,3.509,8.293,3.56
-"Penetration (pts)","Propensity-matched DiD",5.768,2.725,7.03,3.56
-"Brand A spend per HH (EUR)","Naive: exposed vs control, post only",0.786,0.587,0.981,0.498
-"Brand A spend per HH (EUR)","Difference-in-differences",0.532,0.331,0.748,0.498
-"Brand A spend per HH (EUR)","Propensity-matched DiD",0.461,0.254,0.696,0.498
+"Penetration (pts)","Naive: exposed vs control, post only",5.478,3.656,7.28,3.309
+"Penetration (pts)","Difference-in-differences",4.074,2.085,5.839,3.309
+"Penetration (pts)","Propensity-matched DiD",4.443,1.996,7.132,3.309
+"Brand A spend per HH (EUR)","Naive: exposed vs control, post only",0.739,0.54,0.945,0.472
+"Brand A spend per HH (EUR)","Difference-in-differences",0.626,0.441,0.788,0.472
+"Brand A spend per HH (EUR)","Propensity-matched DiD",0.536,0.233,0.84,0.472

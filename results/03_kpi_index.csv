@@ -1,9 +1,9 @@
 "kpi","Exposed","Control","index_exposed_vs_control"
-"Penetration (%)",106.9,95.3,112.2
-"Total value (EUR 000)",114.8,98.6,116.4
-"Frequency (acts per buyer)",107.3,103.1,104
-"Volume per buyer (units)",107.4,103.5,103.7
-"Spend per buyer (EUR)",107.4,103.5,103.7
-"Spend per act (EUR)",100.1,100.4,99.8
+"Penetration (%)",106.4,98.3,108.3
+"Total value (EUR 000)",117.8,98.9,119.1
+"Frequency (acts per buyer)",109.1,100.9,108.2
+"Volume per buyer (units)",110.7,100.6,110
+"Spend per buyer (EUR)",110.7,100.6,110
+"Spend per act (EUR)",101.4,99.7,101.7
 "Price paid (EUR/unit)",100,100,100
-"Loyalty (% of category spend, buyers)",108.5,97.9,110.8
+"Loyalty (% of category spend, buyers)",108.1,96.3,112.2

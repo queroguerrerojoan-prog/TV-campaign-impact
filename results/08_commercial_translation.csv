@@ -1,9 +1,9 @@
 "metric","value"
-"exposed_households_projected",2106708.33
-"incremental_buyers",121508.48
-"incremental_brandA_sales_eur_12wks",970286.25
-"incremental_sales_ci_low_eur",535244.03
-"incremental_sales_ci_high_eur",1465575.66
-"naive_sales_estimate_eur",1656564.21
+"exposed_households_projected",1836233.33
+"incremental_buyers",81587.54
+"incremental_brandA_sales_eur_12wks",984240.96
+"incremental_sales_ci_low_eur",427231.62
+"incremental_sales_ci_high_eur",1542920.23
+"naive_sales_estimate_eur",1356958.97
 "assumed_campaign_cost_eur",180000
-"retail_sales_per_eur_media",5.39
+"retail_sales_per_eur_media",5.47
