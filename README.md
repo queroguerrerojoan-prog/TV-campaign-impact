@@ -68,24 +68,7 @@ The table shows the index post vs pre for each group, and the ratio between the 
 
 The campaign worked through **more buyers, buying more often, and more loyally**, not through a higher spend per act. (Price is fixed in this simulation. Real data would also show promotions here.)
 
-#### From index to lift: correcting for who was reached
 
-The index table compares groups that differ before the campaign starts. Three ways to estimate the lift per exposed household:
-
-![Penetration lift](figures/04_lift_penetration.png)
-![Spend lift](figures/05_lift_spend.png)
-
-| Method | Penetration lift | Brand A spend lift per exposed household (12 weeks) |
-|---|---|---|
-| Naive: exposed vs control, post only | +5.5 pts (3.7 to 7.3) | +€0.74 (0.54 to 0.95) |
-| Difference-in-differences (DiD) | +4.1 pts (2.1 to 5.8) | +€0.63 (0.44 to 0.79) |
-| **Propensity-matched DiD** | **+4.4 pts (2.0 to 7.1)** | **+€0.54 (0.23 to 0.84)** |
-| *Simulated truth* | *+3.3 pts* | *+€0.47* |
-
-How propensity-matched DiD works: each exposed household is matched to 5 similar control households on age, region, social class, children, household size, total TV hours and *pre-period buying*. Balance check: all standardised differences end up below 0.03 ([`results/04_balance_check.csv`](results/04_balance_check.csv)).
-
-- **Spend:** the naive gap overstates the lift by about 55%. Plain DiD still overstates it by about a third. Matching gets closest to the truth.
-- **Penetration:** all three methods run somewhat high in this panel. The truth is inside the DiD and matched intervals, which is ordinary sampling noise on a yes/no KPI. That's one reason to report intervals, not just point estimates.
 
 ### Block 4: Vs competition
 
