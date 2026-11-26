@@ -114,10 +114,6 @@ These conclusions apply to this simulated case, but they show the kind of story 
 4. **The campaign generated about €1M in extra sales.** That's roughly €5.5 of retail sales per € of media. These are retail sales, not profit, and the range is wide (€0.43M to €1.54M). It's a solid positive result, not a precise figure.
 5. **Raw comparisons overstate the effect.** The people reached were older, heavier TV viewers who already liked the brand. A simple exposed-vs-control comparison puts the extra sales at €1.36M, about 40% too high. Comparing each group with its own pre-campaign buying, and matching similar households, gives a figure an advertiser can trust.
 
-**What this means for the channel's commercial team:**
-- **Use it in sales conversations.** Show advertisers what a campaign sold, not just how many people it reached.
-- **Improve the plan.** Building more frequency, and reaching younger households and families, is where a future campaign could add value.
-- **Make the evidence stronger.** Add a regional holdout or MMM calibration so the result holds up to scrutiny.
 
 ---
 
