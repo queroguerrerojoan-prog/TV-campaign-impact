@@ -1,0 +1,9 @@
+"brand","group","value_share_change_pts","rel_penetration_change_pts"
+"Brand A (advertiser)","Exposed",4.08,3.5
+"Brand B","Exposed",-2,-2.77
+"Brand C","Exposed",-1.47,-4.02
+"Private label","Exposed",-0.61,-0.94
+"Brand A (advertiser)","Control",-1.43,-2.6
+"Brand B","Control",0.34,0.72
+"Brand C","Control",-0.55,-0.02
+"Private label","Control",1.64,1.96
