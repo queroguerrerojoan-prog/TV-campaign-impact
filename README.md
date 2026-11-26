@@ -104,6 +104,21 @@ To strengthen the evidence:
 - **MMM calibration:** use the measured lift to calibrate the TV coefficient in a marketing-mix model. In the other direction, use the MMM's saturation curve to plan frequency.
 - **Benchmarks:** pool campaigns into norms of lift by category and frequency.
 
+## 6. Conclusions
+
+These conclusions apply to this simulated case, but they show the kind of story the analysis lets a TV channel tell an advertiser.
+
+1. **The campaign reached the brand's own buyers.** It reached 59% of all households and 60% of households that already bought Brand A. Frequency was low, though: only 17% of households saw the ad 3 or more times.
+2. **Exposed households bought more Brand A.** Compared with households that didn't see the campaign, their total Brand A value grew 19% more, penetration 8% more and loyalty 12% more. The growth came from more buyers buying more often, not from higher prices.
+3. **Brand A won share from competitors.** Among exposed households it gained 4.5 points of value share. Among households that weren't reached it lost 1.4 points, mostly to private label. Without the campaign, Brand A would most likely have lost share.
+4. **The campaign generated about €1M in extra sales.** That's roughly €5.5 of retail sales per € of media. These are retail sales, not profit, and the range is wide (€0.43M to €1.54M). It's a solid positive result, not a precise figure.
+5. **Raw comparisons overstate the effect.** The people reached were older, heavier TV viewers who already liked the brand. A simple exposed-vs-control comparison puts the extra sales at €1.36M, about 40% too high. Comparing each group with its own pre-campaign buying, and matching similar households, gives a figure an advertiser can trust.
+
+**What this means for the channel's commercial team:**
+- **Use it in sales conversations.** Show advertisers what a campaign sold, not just how many people it reached.
+- **Improve the plan.** Building more frequency, and reaching younger households and families, is where a future campaign could add value.
+- **Make the evidence stronger.** Add a regional holdout or MMM calibration so the result holds up to scrutiny.
+
 ---
 
 ## Run it
